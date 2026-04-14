@@ -18,19 +18,16 @@
 from __future__ import annotations
 
 import argparse
-import sys
 from pathlib import Path
 
 # Añadir el directorio raíz al path para importar src/
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import wandb
 
-from src.data.dataset   import dataset_summary, get_dataloader
-from src.models.resnet  import build_model, model_summary
-from src.training.config  import config_summary, get_device, load_config, set_seed
-from src.training.trainer import train
-
+from pneumonia_classifier.data.dataset   import dataset_summary, get_dataloader
+from pneumonia_classifier.models.resnet  import build_model, model_summary
+from pneumonia_classifier.training.config  import config_summary, get_device, load_config, set_seed
+from pneumonia_classifier.training.trainer import train
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
@@ -45,7 +42,6 @@ def parse_args() -> argparse.Namespace:
         help="Desactivar logging en Weights & Biases.",
     )
     return parser.parse_args()
-
 
 def main() -> None:
     args = parse_args()
@@ -70,7 +66,7 @@ def main() -> None:
         dataset_summary(data_dir)
     except Exception:
         print("  (dataset no encontrado en disco — asegúrate de descargarlo)")
-        print("  Descarga: https://www.kaggle.com/paultimothymooney/chest-xray-pneumonia")
+        print("  Descarga: wget https://huggingface.co/datasets/diegoi-io-0306/pneumonia-dataset/resolve/main/dataset.zip && unzip dataset.zip -d data/raw/")
 
     # TODO: ¿qué impacto tiene batch_size en el entrenamiento?
     #       Cambia batch_size en el YAML y observa el tiempo por época y la estabilidad
@@ -90,7 +86,7 @@ def main() -> None:
         seed=cfg["seed"],
     )
 
-    # REPLACE: agrega data augmentation modificando get_transforms() en src/data/dataset.py
+    # REPLACE: agrega data augmentation modificando get_transforms() en src/pneumonia_classifier/data/dataset.py
     #          Prueba añadir RandomGrayscale, GaussianBlur o ElasticTransform.
     #          ¿Mejora la generalización al test set?
 
@@ -143,7 +139,7 @@ def main() -> None:
     print("\nIniciando entrenamiento...")
     # REPLACE: modifica w_pos en el YAML y observa el recall.
     #          ¿Hay un punto en que subir el peso daña la precision?
-    # TODO: identificar dónde se calcula recall — ver src/training/trainer.py
+    # TODO: identificar dónde se calcula recall — ver pneumonia_classifier/training/trainer.py
     # TODO: entender cómo se selecciona el mejor modelo — ver trainer.py, early stopping
 
     model, history = train(
@@ -165,7 +161,6 @@ def main() -> None:
     print(f"\nEntrenamiento completado.")
     print(f"Checkpoint guardado: outputs/checkpoints/best_model.pt")
     print(f"Siguiente paso: python scripts/evaluate.py --config {args.config}")
-
 
 if __name__ == "__main__":
     main()

@@ -1,4 +1,4 @@
-# src/evaluation/metrics.py
+# src/pneumonia_classifier/evaluation/metrics.py
 # Cálculo de métricas completas y generación de figuras de evaluación.
 #
 # PRINCIPIO de separación: este módulo no sabe nada del entrenamiento.

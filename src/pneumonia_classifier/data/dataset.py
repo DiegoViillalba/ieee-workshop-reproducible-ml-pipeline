@@ -1,4 +1,4 @@
-# src/data/dataset.py
+# src/pneumonia_classifier/data/dataset.py
 # Carga, preprocesamiento y DataLoaders para el dataset de Kermany et al. (2018).
 #
 # El dataset Chest X-Ray Images tiene la siguiente estructura en disco:
@@ -7,7 +7,8 @@
 #     val/NORMAL/       val/PNEUMONIA/
 #     test/NORMAL/      test/PNEUMONIA/
 #
-# Descarga: https://www.kaggle.com/datasets/paultimothymooney/chest-xray-pneumonia
+# Descarga: wget https://huggingface.co/datasets/diegoi-io-0306/pneumonia-dataset/resolve/main/dataset.zip
+#            unzip dataset.zip -d data/raw/
 
 from __future__ import annotations
 

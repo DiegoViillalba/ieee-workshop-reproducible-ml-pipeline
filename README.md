@@ -41,9 +41,10 @@ uv pip install -e ".[dev]"
 python -c "import torch; print(torch.__version__)"
 ruff --version
 
-# 6. Descargar dataset
-# https://www.kaggle.com/paultimothymooney/chest-xray-pneumonia
-# Colocar en: data/raw/chest_xray/{train,val,test}/{NORMAL,PNEUMONIA}/
+# 6. Descargar dataset desde Hugging Face
+wget https://huggingface.co/datasets/diegoi-io-0306/pneumonia-dataset/resolve/main/dataset.zip
+unzip dataset.zip -d data/raw/
+# Estructura resultante: data/raw/chest_xray/{train,val,test}/{NORMAL,PNEUMONIA}/
 ```
 
 ### Alternativa: instalación con conda
@@ -59,17 +60,32 @@ pip install -r requirements.txt    # requirements.txt generado por uv export
 
 ---
 
+## Imports del paquete
+
+Tras `uv pip install -e .`, el paquete `pneumonia_classifier` está disponible en el entorno:
+
+```python
+# Siempre importar desde pneumonia_classifier — nunca desde src
+from pneumonia_classifier.data.dataset     import dataset_summary, get_dataloader
+from pneumonia_classifier.models.resnet    import build_model, model_summary
+from pneumonia_classifier.training.config  import load_config, set_seed, get_device
+from pneumonia_classifier.training.trainer import train
+from pneumonia_classifier.evaluation.metrics import compute_metrics, get_predictions
+```
+
+---
+
 ## Formato y linting con ruff
 
 ```bash
 # Verificar estilo del código (linting)
-ruff check src/ scripts/ tests/
+ruff check src/pneumonia_classifier/ scripts/ tests/
 
 # Formatear automáticamente
-ruff format src/ scripts/ tests/
+ruff format src/pneumonia_classifier/ scripts/ tests/
 
 # Verificar y corregir en un solo paso
-ruff check --fix src/ scripts/ tests/
+ruff check --fix src/pneumonia_classifier/ scripts/ tests/
 ```
 
 Ruff reemplaza flake8, isort y black en un solo binario escrito en Rust.
@@ -106,12 +122,14 @@ pneumonia-classifier/
 │   ├── raw/chest_xray/           # Dataset original (versionado por DVC)
 │   └── processed/                # Datos preprocesados
 ├── src/
-│   ├── data/dataset.py           # Carga de datos y DataLoaders
-│   ├── models/resnet.py          # Arquitectura ResNet-18
-│   ├── training/
-│   │   ├── config.py             # Carga de configuración y set_seed()
-│   │   └── trainer.py            # Loop de entrenamiento
-│   └── evaluation/metrics.py     # Métricas y figuras de evaluación
+│   └── pneumonia_classifier/
+│       ├── data/dataset.py       # Carga de datos y DataLoaders
+│       ├── models/resnet.py      # Arquitectura ResNet-18
+│       ├── training/
+│       │   ├── config.py         # Carga de configuración y set_seed()
+│       │   └── trainer.py        # Loop de entrenamiento
+│       └── evaluation/
+│           └── metrics.py        # Métricas y figuras de evaluación
 ├── scripts/
 │   ├── train.py                  # Entrenamiento
 │   └── evaluate.py               # Evaluación en test set
@@ -123,7 +141,7 @@ pneumonia-classifier/
 │   └── test_pipeline.py          # Existencia de outputs
 ├── quarto/
 │   └── slides.qmd                # Slides del instructor (RevealJS)
-├── pyproject.toml                # Dependencias (uv) + config ruff + pytest
+├── pyproject.toml                # Dependencias (uv) + wheel target + ruff + pytest
 ├── requirements.txt              # Generado con: uv pip freeze > requirements.txt
 ├── dvc.yaml                      # Pipeline reproducible
 └── README.md
@@ -166,7 +184,7 @@ cp configs/baseline.yaml configs/experiment_01.yaml
 # REPLACE: edita el campo que quieres experimentar
 
 # 3. Formatea el código antes de hacer commit
-ruff format src/ scripts/
+ruff format src/pneumonia_classifier/ scripts/
 
 # 4. Ejecuta
 python scripts/train.py --config configs/experiment_01.yaml

@@ -1,4 +1,4 @@
-# src/training/config.py
+# src/pneumonia_classifier/training/config.py
 # Carga y valida la configuración desde un archivo YAML.
 #
 # PRINCIPIO: todo el código recibe un objeto config, nunca valores hardcodeados.

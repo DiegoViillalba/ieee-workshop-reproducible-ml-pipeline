@@ -1,4 +1,4 @@
-# src/training/trainer.py
+# src/pneumonia_classifier/training/trainer.py
 # Loop de entrenamiento completo con early stopping, logging en W&B
 # y guardado del mejor checkpoint.
 #

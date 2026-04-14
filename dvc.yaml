@@ -25,11 +25,11 @@ stages:
   prepare_data:
     cmd: >
       python -c "
-      from src.data.dataset import dataset_summary;
+      from pneumonia_classifier.data.dataset import dataset_summary;
       dataset_summary('data/raw/chest_xray')
       "
     deps:
-      - src/data/dataset.py
+      - src/pneumonia_classifier/data/dataset.py
       - data/raw/chest_xray
     outs:
       - data/processed
@@ -42,10 +42,10 @@ stages:
     cmd: python scripts/train.py --config configs/baseline.yaml --no-wandb
     deps:
       - scripts/train.py
-      - src/training/trainer.py
-      - src/training/config.py
-      - src/models/resnet.py
-      - src/data/dataset.py
+      - src/pneumonia_classifier/training/trainer.py
+      - src/pneumonia_classifier/training/config.py
+      - src/pneumonia_classifier/models/resnet.py
+      - src/pneumonia_classifier/data/dataset.py
       - configs/baseline.yaml
       - data/processed
     outs:
@@ -72,8 +72,8 @@ stages:
       --no-wandb
     deps:
       - scripts/evaluate.py
-      - src/evaluation/metrics.py
-      - src/models/resnet.py
+      - src/pneumonia_classifier/evaluation/metrics.py
+      - src/pneumonia_classifier/models/resnet.py
       - configs/baseline.yaml
       - outputs/checkpoints/best_model.pt
       - data/raw/chest_xray/test

@@ -13,24 +13,20 @@
 from __future__ import annotations
 
 import argparse
-import sys
 from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import wandb
 
-from src.data.dataset        import get_dataloader
-from src.evaluation.metrics  import (
+from pneumonia_classifier.data.dataset        import get_dataloader
+from pneumonia_classifier.evaluation.metrics  import (
     compute_metrics,
     get_predictions,
     print_report,
     save_evaluation_figures,
     save_metrics_json,
 )
-from src.models.resnet       import build_model, load_checkpoint
-from src.training.config     import get_device, load_config, set_seed
-
+from pneumonia_classifier.models.resnet       import build_model, load_checkpoint
+from pneumonia_classifier.training.config     import get_device, load_config, set_seed
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
@@ -47,7 +43,6 @@ def parse_args() -> argparse.Namespace:
         "--no-wandb", action="store_true",
     )
     return parser.parse_args()
-
 
 def main() -> None:
     args = parse_args()
@@ -82,7 +77,7 @@ def main() -> None:
     # ── Predicciones ──────────────────────────────────────────────────────────
     print("\nGenerando predicciones sobre el test set...")
     preds, labels, probs = get_predictions(model, test_loader, device)
-    # TODO: entender cómo se calcula recall — ver src/evaluation/metrics.py
+    # TODO: entender cómo se calcula recall — ver pneumonia_classifier/evaluation/metrics.py
     # TODO: entender AUC-ROC — ver compute_metrics() en el mismo módulo
 
     # ── Baseline de comparación ───────────────────────────────────────────────
@@ -129,7 +124,6 @@ def main() -> None:
         run.finish()
 
     print("Evaluación completada.")
-
 
 if __name__ == "__main__":
     main()

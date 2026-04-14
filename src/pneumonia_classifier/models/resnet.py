@@ -1,4 +1,4 @@
-# src/models/resnet.py
+# src/pneumonia_classifier/models/resnet.py
 # Definición de la arquitectura ResNet-18 con cabeza de clasificación personalizada.
 #
 # Variable independiente del experimento baseline:

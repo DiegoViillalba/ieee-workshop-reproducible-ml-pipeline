@@ -9,15 +9,13 @@
 #       - Batches de tamaño 1 (puede causar problemas con BatchNorm)
 #       - Pesos de clases extremos (0.0 o 100.0)
 
-import sys
 from pathlib import Path
 
 import pytest
 import torch
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from src.models.resnet import build_model
+from pneumonia_classifier.models.resnet import build_model
 
 
 # ── Fixtures ──────────────────────────────────────────────────────────────────
