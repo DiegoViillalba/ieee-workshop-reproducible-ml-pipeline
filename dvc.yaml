@@ -25,8 +25,7 @@ stages:
   prepare_data:
     cmd: >
       python -c "
-      from pneumonia_classifier.data.dataset import dataset_summary;
-      dataset_summary('data/raw/chest_xray')
+      from pneumonia_classifier.data.dataset import dataset_summary; dataset_summary('data/raw/chest_xray')
       "
     deps:
       - src/pneumonia_classifier/data/dataset.py
