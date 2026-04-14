@@ -24,7 +24,8 @@ stages:
   # ── Etapa 1: preparar datos ────────────────────────────────────────────────
   prepare_data:
     cmd: >
-      python -c "from pneumonia_classifier.data.dataset import dataset_summary; dataset_summary('data/raw/chest_xray')"
+      python -c "from pneumonia_classifier.data.dataset import dataset_summary; dataset_summary('data/raw/chest_xray')" 
+      && mkdir -p data/processed && touch data/processed/.gitkeep
     deps:
       - src/pneumonia_classifier/data/dataset.py
       - data/raw/chest_xray
